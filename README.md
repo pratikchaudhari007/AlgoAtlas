@@ -6,7 +6,7 @@
 
 Explore **40 core DSA topics** across **8 color-coded tracks** with plain-English explanations, solved real-world problems, multi-language implementations (**Python**, **TypeScript**, **Java**, **C++**), custom-input playgrounds, and **live control-flow diagrams synchronized line by line**.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-AlgoAtlas-0284C7?style=for-the-badge)](https://ais-pre-ef64i3lfd7lnclhdcw3j7d-820957920699.asia-northeast1.run.app)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-AlgoAtlas-0284C7?style=for-the-badge)](https://algoatlas.ai.studio/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=0F172A)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
