@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Semantic surface & SVG diagram tokens — seamlessly swap between Light Drafting Studio & Dark Midnight Lab */
+:root {
+  --canvas-bg: #f3f5f8;
+  --canvas-dot: rgba(15, 23, 42, 0.06);
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --border-hairline: #dfe5ee;
+  --ink-primary: #0b1220;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+
+  /* Flowchart & SVG visualizer tokens */
+  --svg-bg-dot: #dce3ee;
+  --svg-edge: #94a3b8;
+  --svg-edge-active: #0284c7;
+  --svg-node-fill: #ffffff;
+  --svg-node-stroke: #cbd5e1;
+  --svg-node-text: #0f172a;
+  --svg-node-sub: #64748b;
+  --svg-start-fill: #e0f2fe;
+  --svg-start-stroke: #38bdf8;
+  --svg-start-text: #0c4a6e;
+  --svg-end-fill: #dcfce7;
+  --svg-end-stroke: #4ade80;
+  --svg-end-text: #14532d;
+  --svg-active-fill: #e0f2fe;
+  --svg-active-stroke: #0284c7;
+  --svg-active-text: #0c4a6e;
+  --svg-decision-active-fill: #fef3c7;
+  --svg-decision-active-stroke: #d97706;
+  --svg-decision-active-text: #78350f;
+  --svg-label-bg: #ffffff;
+  --svg-label-border: #dce3ee;
+  --svg-label-text: #475569;
+}
+
+.dark {
+  --canvas-bg: #090e1a;
+  --canvas-dot: rgba(148, 163, 184, 0.085);
+  --surface: #111827;
+  --surface-muted: #0d1424;
+  --border-hairline: #1f2a40;
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+
+  /* Flowchart & SVG visualizer dark tokens */
+  --svg-bg-dot: #1f2a40;
+  --svg-edge: #475569;
+  --svg-edge-active: #38bdf8;
+  --svg-node-fill: #151f33;
+  --svg-node-stroke: #334155;
+  --svg-node-text: #f1f5f9;
+  --svg-node-sub: #94a3b8;
+  --svg-start-fill: #0c2c47;
+  --svg-start-stroke: #38bdf8;
+  --svg-start-text: #e0f2fe;
+  --svg-end-fill: #0b2e22;
+  --svg-end-stroke: #34d399;
+  --svg-end-text: #d1fae5;
+  --svg-active-fill: #0d3a5c;
+  --svg-active-stroke: #38bdf8;
+  --svg-active-text: #f0f9ff;
+  --svg-decision-active-fill: #452809;
+  --svg-decision-active-stroke: #fbbf24;
+  --svg-decision-active-text: #fef3c7;
+  --svg-label-bg: #0f172a;
+  --svg-label-border: #334155;
+  --svg-label-text: #cbd5e1;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--canvas-bg);
+    color: var(--ink-primary);
+  }
+
+  body {
+    background-color: var(--canvas-bg);
+    background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--ink-primary);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Studio card lift & entrance animations (compositor-only) */
+.studio-card {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, background-color 180ms ease;
+}
+
+.studio-card:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes view-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-rise {
+  animation: view-rise 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.flow-edge-active {
+  stroke-dasharray: 5 3;
+  animation: flow-dash 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-edge-active,
+  .animate-view-rise {
+    animation: none;
+    stroke-dasharray: none;
+  }
+  .studio-card:hover {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Clean custom scrollbars */
+.clean-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.clean-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.clean-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.dark .clean-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+.clean-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
